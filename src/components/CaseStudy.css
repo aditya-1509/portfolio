@@ -1,0 +1,324 @@
+.case-study {
+    background: var(--bg-primary);
+    position: relative;
+    overflow: visible;
+    /* Allow 3D overflow */
+}
+
+.case-study-bg-glow {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.gradient-text-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.case-study-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(236, 72, 153, 0.1);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--hot-pink);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+.case-study-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* 3D Flip Card */
+.card-container {
+    perspective: 1000px;
+    height: 500px;
+    /* Fixed height for flip */
+}
+
+.case-flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-xl);
+    backface-visibility: hidden;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+/* Front Design */
+.card-front {
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image-placeholder {
+    flex: 1;
+    background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%);
+    /* Warm Dhaba Vibe */
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+}
+
+.card-image-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.card-image-content h3 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.card-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.card-tags span {
+    padding: 0.35rem 0.85rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: white;
+    font-weight: 500;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.card-mini-stats {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+}
+
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.mini-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.mini-lbl {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+}
+
+/* Back Design */
+.card-back {
+    background: rgba(15, 15, 25, 0.95);
+    backdrop-filter: blur(40px);
+    transform: rotateY(180deg);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.back-content h4 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.back-content p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.back-section {
+    margin-bottom: 2rem;
+}
+
+.back-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.back-section li {
+    position: relative;
+    padding-left: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.back-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--glow-pink);
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.btn-sm {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Highlights Grid */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.highlight-step {
+    padding: 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    border-left: 3px solid var(--highlight-color);
+    background: var(--glass-bg);
+}
+
+.highlight-icon {
+    color: var(--highlight-color);
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.highlight-text h5 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.highlight-text p {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* PDF Block */
+.pdf-cta-block {
+    margin-top: 1rem;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent);
+    border: 1px dashed var(--glass-border);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pdf-icon {
+    color: var(--hot-pink);
+}
+
+.pdf-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pdf-info span {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.pdf-info small {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+}
+
+.download-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.download-btn:hover {
+    background: var(--hot-pink);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .case-study-content {
+        grid-template-columns: 1fr;
+    }
+
+    .card-container {
+        height: 450px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .highlights-grid {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}

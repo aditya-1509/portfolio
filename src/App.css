@@ -1,0 +1,10 @@
+.App {
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg-primary);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
