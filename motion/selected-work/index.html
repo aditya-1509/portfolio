@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"spendiq-name","type":"string","label":"First project","default":"SpendIQ"},
+  {"id":"mediconnect-name","type":"string","label":"Second project","default":"MediConnect"},
+  {"id":"spendiq-image","type":"image","label":"SpendIQ screen","default":"assets/spendiq.jpg"},
+  {"id":"mediconnect-image","type":"image","label":"MediConnect screen","default":"assets/mediconnect.jpg"}
+]'>
+<head>
+  <meta charset="utf-8">
+  <title>Selected work intro</title>
+  <script src="assets/gsap.min.js"></script>
+</head>
+<body style="margin:0">
+  <div id="root" data-composition-id="main" data-start="0" data-duration="4.8" data-width="1280" data-height="720" data-fps="30">
+    <div id="work-prints" class="clip" data-composition-id="work-prints" data-composition-src="compositions/work-prints.html"
+      data-start="0" data-duration="4.8" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+  </div>
+  <script>
+    window.__timelines ??= {};
+    window.__timelines.main = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

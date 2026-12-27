@@ -1,190 +1,259 @@
-import { ArrowDown, ArrowUpRight, ChevronDown, Github, Linkedin, Mail, type LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
-import ScrollExpandMedia from '@/components/ui/scroll-expansion-hero'
-import { WorkPageHero } from '@/components/ui/work-page-hero'
-import { mlProjects } from '@/projects'
-import portrait from '@/assets/images/profile.jpg'
-import spendiq from '@/assets/images/spendiq.jpg'
-import mediconnect from '@/assets/images/mediconnect.jpg'
-import fastapi from '@/assets/images/cert-fastapi.png'
-import genai from '@/assets/images/cert-genai.png'
+import { useLayoutEffect, useRef, useState } from 'react'
+import {
+  ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, ChartNoAxesCombined,
+  CircleCheck, Database, FileSearch, GitBranch, Github, Mail,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { BuildKitHero } from './BuildKit'
+import { Disclosure } from './Disclosure'
+import { FieldNote } from './FieldNote'
+import { Navigation } from './Navigation'
+import { capabilities, profiles } from './capabilities'
+import portrait from './assets/images/profile.jpg'
+import workIntro from './assets/selected-work-intro.mp4'
+import { email, leetcode, projects } from './projects'
+import { tapHaptic } from './haptics'
+import { mountGalleryMotion, mountNotebookMotion, refreshScrollScenes } from './scrollMotion'
 
-const github = 'https://github.com/aditya-1509'
-const email = 'aditya.srivastava2024@nst.rishihood.edu.in'
-const linkedin = 'https://www.linkedin.com/in/aditya-srivastava-3bb819323'
-const caseStudy = 'https://drive.google.com/file/d/1ftl7guAgKvEEf0Sc03OcrW3Sl1Dgkim_/view?usp=sharing'
-
-const blinkHighlights = [
-  ['Onboarding & first SIP', 'Mapped the funnel in Google Analytics from acquisition to first SIP. Used the drop-off points to prioritize tests and build CleverTap and WhatsApp journeys for KYC, bank linking, and UPI AutoPay.'],
-  ['PAN verification', 'Evaluated Setu and Decentro for automated PAN checks, weighing verification depth, user friction, error handling, and integration effort.'],
-  ['AI output validation', 'Designed checks for recurring transaction classifications using merchant identity, timing, and amount similarity before those classifications informed recommendations.'],
-  ['AI workflows & release QA', 'Built LLM workflows for KYC document extraction, support triage, anomaly flagging, and QA case generation. Maintained API, integration, and regression tests in CI/CD.'],
+const experienceHighlights = [
+  {
+    id: 'conversion',
+    title: 'I find where users drop off',
+    summary: 'Fund selection, bank setup and confirmation',
+    description: 'I look at where users leave the flow and use those drop-offs to decide which screen or step to simplify first.',
+  },
+  {
+    id: 'chatbot',
+    title: 'I helped add an AI chatbot',
+    summary: 'In-app support',
+    description: 'The chatbot gives users a place to ask questions inside the app while they decide what to do next.',
+  },
+  {
+    id: 'multi-fund',
+    title: 'I introduced multi-fund investing',
+    summary: 'Fund selection and allocation',
+    description: 'I designed how users choose more than one fund and review how their money will be split before they confirm.',
+  },
+  {
+    id: 'rewards',
+    title: 'I’m designing referrals and rewards',
+    summary: 'In progress',
+    description: 'I’m working out what users need to see on the referral screen to decide whether to participate, including what they can earn and how to qualify.',
+  },
 ] as const
 
-const blinkAdditional = [
-  ['Transaction notifications', 'Built event-driven notifications for mutual funds, KYC, and loans, with multichannel delivery, retries, and tracking.'],
-  ['Rewards', 'Developed earning and redemption logic and user tiers. Proposed a single coin wallet with cashback and draw entries tied to onboarding milestones.'],
-  ['Marketing automation', 'Built a framework using ChatGPT and Claude to generate campaign briefs and creative variants. Connected Google Ads and Meta analytics to internal workflows.'],
-] as const
-
-const skills = [
-  ['Product', 'Requirements, prioritization, funnel analysis, experimentation, segmentation, vendor evaluation'],
-  ['AI execution', 'LLM workflows, output validation, workflow automation, Claude API, ChatGPT, LangGraph'],
-  ['Operations', 'Google Analytics, CleverTap, WhatsApp journeys, Google Ads, Meta Ads, API testing, CI/CD'],
-] as const
-
-function ExternalLink({ href, children, icon: Icon = ArrowUpRight }: {
-  href: string
-  children: ReactNode
-  icon?: LucideIcon
-}) {
+function CapabilityIndex() {
   return (
-    <a className="text-link" href={href}>
-      {children} <Icon size={17} aria-hidden="true" />
-    </a>
-  )
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="page-width section-block" aria-labelledby="experience-title">
-      <div className="section-intro">
-        <h2 id="experience-title">Experience</h2>
-        <p>Fintech product decisions, AI workflows, and team leadership.</p>
+    <section className="skills-section section-spacing" id="skills" aria-labelledby="skills-title">
+      <div className="frame">
+        <div className="section-head">
+          <h2 id="skills-title">Skills<span>.</span></h2>
+        </div>
+        <div className="skill-ledger">
+          {capabilities.map(({ id, icon: Icon, name, tone, proof, skills }) => (
+            <article className="skill-entry" key={id} id={id} data-tone={tone} aria-labelledby={id + '-title'} tabIndex={-1}>
+              <header className="skill-heading">
+                <span className="skill-key" aria-hidden="true"><Icon size={26} strokeWidth={1.8} /></span>
+                <h3 id={id + '-title'}>{name}</h3>
+              </header>
+              <p>{proof}</p>
+              <ul className="stack capability-skills" aria-label={name + ' skills'}>
+                {skills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+              {id === 'dsa' && (
+                <a className="skill-profile-link" href={leetcode} onClick={(event) => tapHaptic(event.nativeEvent)}>
+                  140+ problems solved on LeetCode <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
-      <article className="experience">
-        <div className="experience-role">
-          <h3>BlinkMoney</h3>
-          <p className="role-name">Founder’s Office<br />Tech and Product Intern</p>
-          <p className="meta">Apr–Sep 2026 <span aria-hidden="true">·</span> Remote</p>
-        </div>
-        <div>
-          <p className="experience-summary">I worked on retail investment onboarding, evaluated verification vendors, and built AI workflows for fintech operations.</p>
-          <dl className="experience-grid">
-            {blinkHighlights.map(([name, summary]) => (
-              <div key={name}><dt>{name}</dt><dd>{summary}</dd></div>
-            ))}
-          </dl>
-          <details className="disclosure">
-            <summary>More BlinkMoney work <ChevronDown size={18} aria-hidden="true" /></summary>
-            <dl className="experience-grid">
-              {blinkAdditional.map(([name, summary]) => (
-                <div key={name}><dt>{name}</dt><dd>{summary}</dd></div>
-              ))}
-            </dl>
-          </details>
-        </div>
-      </article>
-      <article className="leadership">
-        <div>
-          <h3>AI Club</h3>
-          <p className="meta">Vice President</p>
-        </div>
-        <p>Led sessions on deep learning and generative AI, and mentored peers building AI systems.</p>
-      </article>
     </section>
   )
 }
 
-function Work() {
+const diagramIcons = {
+  credit: [ChartNoAxesCombined, GitBranch, FileSearch],
+  heart: [Database, BrainCircuit, CircleCheck],
+} satisfies Record<string, LucideIcon[]>
+
+function ProjectMedia({ media }: { media: (typeof projects)[number]['media'] }) {
+  if (media.type === 'screenshot') {
+    return <div className="project-media screenshot"><img src={media.src} alt={media.alt} width="1360" height="900" loading="lazy" decoding="async" /></div>
+  }
+
   return (
-    <WorkPageHero topWord="Selected" bottomWord="work" imageSrc={spendiq}
-      imageAlt="SpendIQ financial intelligence dashboard landing page" clocks={[{ tz: 'Asia/Kolkata', label: 'India' }]}>
-      <article className="project-feature">
-        <div>
-          <p className="meta">Explainable machine learning <span aria-hidden="true">·</span> Dec 2025</p>
-          <h3>SpendIQ</h3>
-        </div>
-        <div>
-          <p>How might someone understand their risk of financial distress before deciding what to do? I built a dashboard that uses CatBoost to estimate risk, SHAP to explain the result, and a what-if simulator to compare changes in savings and debt.</p>
-          <div className="project-links">
-            <ExternalLink href="https://financial-distress-predictor.vercel.app/">Open SpendIQ</ExternalLink>
-            <ExternalLink href={github + '/financial-distress-predictor'} icon={Github}>Source code</ExternalLink>
-          </div>
-        </div>
-      </article>
-      <div className="project-pair">
-        <article className="project-tile project-tile--case" id="casestudy">
-          <p className="meta">Product growth case study</p>
-          <h3>Ganpati Dhaba</h3>
-          <p>I studied how customers ordered breakfast, identified gaps around speed and healthier options, and proposed early-bird combos and clearer delivery listings.</p>
-          <ExternalLink href={caseStudy}>Read the case study</ExternalLink>
-        </article>
-        <article className="project-tile project-tile--app">
-          <img src={mediconnect} width={1360} height={900} loading="lazy" alt="MediConnect homepage and search interface" />
-          <div>
-            <h3>MediConnect</h3>
-            <p>Full-stack healthcare app for appointment scheduling and medicine discovery.</p>
-            <div className="project-links">
-              <ExternalLink href="https://mediconnect-nine-dusky.vercel.app/">Open app</ExternalLink>
-              <ExternalLink href={github + '/Mediconnect'} icon={Github}>Source code</ExternalLink>
+    <div className={'project-media project-diagram diagram-' + media.theme} role="img" aria-label={'Project architecture: ' + media.steps.join(', then ')}>
+      <div className="diagram-stages" aria-hidden="true">
+        {media.steps.map((step, index) => {
+          const Icon = diagramIcons[media.theme][index]
+          return (
+            <div key={step}>
+              <Icon size={27} strokeWidth={1.45} />
+              <span>{step}</span>
             </div>
-          </div>
-        </article>
+          )
+        })}
       </div>
-    </WorkPageHero>
+    </div>
   )
 }
 
-function ProjectArchive() {
+function SelectedWork() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    if (sectionRef.current) return mountGalleryMotion(sectionRef.current)
+  }, [])
+
   return (
-    <section id="ml-projects" className="page-width section-block" aria-labelledby="archive-title">
-      <div className="section-intro">
-        <h2 id="archive-title">AI &amp; ML projects</h2>
-        <p>Models, notebooks, and AI prototypes. Related versions are grouped together.</p>
+    <section className="work-section graph-paper" id="work" ref={sectionRef} aria-labelledby="projects-title">
+      <div className="work-arrival" aria-hidden="true">
+        <div className="work-arrival-stage">
+          <div className="work-curtain work-curtain-red">
+            <i /><i /><i />
+          </div>
+          <div className="work-curtain work-curtain-dark">
+            <video className="work-arrival-video" data-src={workIntro} muted playsInline preload="none" />
+          </div>
+          <div className="work-arrival-heading"><span className="work-arrival-title">Selected work<span>.</span></span></div>
+        </div>
       </div>
-      <ul className="archive-list">
-        {mlProjects.map(({ title, description, repositories, demo }) => (
-          <li key={title}>
-            <h3>{title}</h3>
-            <div>
-              <p>{description}</p>
-              <div className="project-links">
-                {repositories.map(([label, repository]) => (
-                  <ExternalLink key={repository} href={github + '/' + repository} icon={Github}>{label}</ExternalLink>
-                ))}
-                {demo && <ExternalLink href={demo}>Open demo</ExternalLink>}
+      <div className="frame section-spacing" id="projects">
+        <div className="section-head">
+          <h2 id="projects-title">Selected work<span>.</span></h2>
+        </div>
+        <div className="project-reel">
+          {projects.map((project) => (
+            <div className="project-chapter" key={project.name}>
+              <div className="project-frame">
+                <article className="project" id={project.name.toLowerCase().replaceAll(' ', '-')}>
+                  <ProjectMedia media={project.media} />
+                  <div className="project-body">
+                    <p className="discipline">{project.discipline}</p>
+                    <h3>{project.name}</h3>
+                    <p className="project-description">{project.description}</p>
+                    <ul className="stack" aria-label="Project topics">
+                      {project.stack.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                    <div className="project-links">
+                      {project.links.map(({ label, url, type }) => {
+                        const Icon = type === 'code' ? Github : ArrowUpRight
+                        return (
+                          <a key={label} href={url} data-type={type} onClick={(event) => tapHaptic(event.nativeEvent)} aria-label={project.name + ' — ' + label}>
+                            <Icon size={16} aria-hidden="true" /> {label}
+                          </a>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Experience() {
+  const [expanded, setExpanded] = useState<string | null>('conversion')
+
+  return (
+    <section className="experience-section section-spacing" id="experience" aria-labelledby="experience-title">
+      <div className="frame">
+        <div className="section-head">
+          <h2 id="experience-title">Experience<span>.</span></h2>
+        </div>
+        <article className="experience-panel">
+          <div className="experience-role">
+            <p className="role-company">BlinkMoney</p>
+            <h3>Product Manager Intern</h3>
+            <p className="role-duration"><span aria-hidden="true" /> April 2026–Present</p>
+          </div>
+          <div className="experience-content">
+            <p className="experience-summary">I lead improvements to the investing flow so users can understand their options and get from choosing a fund to confirming an investment.</p>
+            <div className="experience-ledger">
+              {experienceHighlights.map(({ id, title, summary, description }) => (
+                <Disclosure
+                  id={'blinkmoney-' + id}
+                  heading="h4"
+                  key={id}
+                  title={title}
+                  summary={summary}
+                  expanded={expanded === id}
+                  onToggle={() => setExpanded(expanded === id ? null : id)}
+                >
+                  <p>{description}</p>
+                </Disclosure>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   )
 }
 
 function About() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    if (sectionRef.current) return mountNotebookMotion(sectionRef.current)
+  }, [])
+
   return (
-    <section id="about" className="about-section" aria-labelledby="about-title">
-      <div className="page-width section-block about-layout">
-        <div>
-          <h2 id="about-title">About me</h2>
-          <p>I’m studying computer science with a specialization in artificial intelligence at Newton School of Technology, Rishihood University.</p>
-          <p className="meta">B.Tech. <span aria-hidden="true">·</span> 2024–2028</p>
+    <section className="about-section section-spacing graph-paper" id="about" ref={sectionRef} aria-labelledby="about-title">
+      <div className="frame about-layout">
+        <div className="about-copy">
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p>I like taking a problem from the first user question to something people can try. Working on investing at BlinkMoney has taught me to ask what someone needs to know before making a decision, what the market already offers and what’s worth building for the business.</p>
+          <p>I learn by building. I used machine learning in SpendIQ to make financial risk easier to understand. I prototype agents with LangGraph and LangChain and test where AI can take repetitive work off someone’s plate. When I automate a task like document extraction, I check the outputs before relying on them.</p>
+          <p>I led the AI Club, ran sessions on Python, deep learning and generative AI, and mentored peers. I bring early versions to people who can challenge my assumptions, then use their feedback to decide what to test next.</p>
         </div>
-        <div>
-          <h3 id="skills">Skills</h3>
-          <dl className="skill-list">
-            {skills.map(([name, summary]) => (
-              <div key={name}><dt>{name}</dt><dd>{summary}</dd></div>
-            ))}
-          </dl>
-          <h3 id="certifications">Certifications</h3>
-          <div className="certificates">
-            <a href="https://drive.google.com/file/d/1JSCH3jZ2Qa3_-LS6kgdU9TD9o3HhZQ0N/view">
-              <img src={genai} alt="" loading="lazy" width={1024} height={749} />
-              <span>Generative AI <small>Udemy · Jun 2025</small></span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a href="https://drive.google.com/file/d/1_z6EIGkbAk96p1m7pH60JR2FYrKYnErz/view">
-              <img src={fastapi} alt="" loading="lazy" width={1024} height={865} />
-              <span>FastAPI for ML <small>CampusX · Oct 2025</small></span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+        <div className="notebook-slot">
+          <div className="field-book">
+            <div className="field-book-page">
+              <img src={portrait} alt="Portrait of Aditya Srivastava" width="1024" height="830" loading="lazy" decoding="async" />
+              <div className="field-book-details">
+                <h3>Aditya Srivastava</h3>
+                <p>B.Tech. in Computer Science<br />AI specialization · 2024–2028</p>
+                <p>Newton School of Technology<br />Rishihood University</p>
+              </div>
+            </div>
+            <div className="notebook-cover" aria-hidden="true"><span>Field notes<span>.</span></span><GitBranch size={48} strokeWidth={1.2} /></div>
           </div>
+          <FieldNote />
         </div>
       </div>
     </section>
+  )
+}
+
+function Contact() {
+  return (
+    <footer id="contact" className="footer" aria-labelledby="contact-title">
+      <div className="frame">
+        <div className="contact-layout">
+          <div className="contact-intro">
+            <h2 id="contact-title">Tell me what you’re building<span>.</span></h2>
+            <p>I’m interested in product management and AI or ML engineering roles where I can work close to users.</p>
+            <a className="action action-yellow" href={'mailto:' + email}><Mail size={17} aria-hidden="true" /> Email me <ArrowRight size={16} aria-hidden="true" /></a>
+          </div>
+          <nav className="contact-links" aria-label="Aditya’s profiles">
+            {profiles.map(({ label, url, icon: Icon }) => (
+              <a key={label} href={url}><Icon size={19} aria-hidden="true" />{label}<ArrowUpRight size={16} aria-hidden="true" /></a>
+            ))}
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <span>Aditya Srivastava</span>
+          <a href="#home">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </footer>
   )
 }
 
@@ -192,52 +261,22 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="page-width site-header">
-        <a href="#home" className="brand">
-          <img src="/mark.svg" alt="" width={38} height={38} />
-          <span>Aditya Srivastava</span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Work</a>
-          <a href="#ml-projects">AI &amp; ML</a>
-
-          <a href="#about">About</a>
-        </nav>
-        <a className="header-contact" href="#contact">Contact <ArrowUpRight size={16} aria-hidden="true" /></a>
-      </header>
-      <main id="main" tabIndex={-1}>
-        <ScrollExpandMedia
-          mediaSrc={portrait}
-          mediaAlt="Portrait of Aditya Srivastava"
-          title="Aditya Srivastava"
-          date="AI product management & fintech"
-          description="I use funnel data to make product decisions and build AI workflows that can be tested before release."
-          scrollToExpand="Scroll to explore"
-          actions={<>
-            <a className="primary-action" href="#experience">Explore my experience <ArrowDown size={18} aria-hidden="true" /></a>
-            <a className="hero-secondary" href="#projects">View projects</a>
-          </>}
-        />
-        <Experience />
-        <Work />
-        <ProjectArchive />
-        <About />
-      </main>
-      <footer id="contact" className="site-footer">
-        <div className="page-width footer-layout">
-          <div>
-            <h2>Get in touch</h2>
-            <a className="primary-action" href={'mailto:' + email}>Email me <Mail size={18} aria-hidden="true" /></a>
-          </div>
-          <div className="footer-socials">
-            <ExternalLink href={linkedin} icon={Linkedin}>LinkedIn</ExternalLink>
-            <ExternalLink href={github} icon={Github}>GitHub</ExternalLink>
-            <ExternalLink href="https://leetcode.com/u/aditya_1509/">LeetCode</ExternalLink>
-            <a className="text-link" href="tel:+918707226147">+91 87072 26147</a>
-          </div>
-        </div>
-      </footer>
+      <Navigation>
+        <main
+          id="main"
+          tabIndex={-1}
+          onTransitionEnd={(event) => {
+            if (event.propertyName === 'grid-template-rows') refreshScrollScenes()
+          }}
+        >
+          <BuildKitHero />
+          <CapabilityIndex />
+          <Experience />
+          <SelectedWork />
+          <About />
+        </main>
+        <Contact />
+      </Navigation>
     </>
   )
 }
