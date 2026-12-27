@@ -655,7 +655,7 @@ h1 span { color: var(--red); }
   text-underline-offset: .24em;
   text-decoration-color: #91866f;
 }
-.project-links a[data-type="demo"] {
+.project-links a:is([data-type="demo"], [data-type="pdf"]) {
   padding-inline: 10px;
   border: 1px solid var(--ink);
   border-radius: 6px;
@@ -663,7 +663,7 @@ h1 span { color: var(--red); }
   text-decoration: none;
   transition: transform 145ms var(--ease-out), background-color 145ms ease;
 }
-.project-links a[data-type="demo"]:active { transform: translateY(2px); }
+.project-links a:is([data-type="demo"], [data-type="pdf"]):active { transform: translateY(2px); }
 
 .experience-section { background: var(--paper); }
 .experience-panel {
@@ -854,7 +854,7 @@ h1 span { color: var(--red); }
   .kit-tile:hover { transform: translateY(-2px); }
   .chapter-dock a:hover { background: #494741; }
   .project-links a:hover { text-decoration-color: currentColor; }
-  .project-links a[data-type='demo']:hover { background: #ffe47d; }
+  .project-links a:is([data-type="demo"], [data-type="pdf"]):hover { background: #ffe47d; }
 }
 
 @media (max-width: 1000px) {

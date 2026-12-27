@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, ChartNoAxesCombined,
-  CircleCheck, Database, FileSearch, GitBranch, Github, Mail,
+  CircleCheck, Database, FileSearch, FileText, GitBranch, Github, Mail,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { BuildKitHero } from './BuildKit'
@@ -78,9 +78,15 @@ const diagramIcons = {
   heart: [Database, BrainCircuit, CircleCheck],
 } satisfies Record<string, LucideIcon[]>
 
+const projectLinkIcons = { code: Github, demo: ArrowUpRight, pdf: FileText }
+
 function ProjectMedia({ media }: { media: (typeof projects)[number]['media'] }) {
   if (media.type === 'screenshot') {
-    return <div className="project-media screenshot"><img src={media.src} alt={media.alt} width="1360" height="900" loading="lazy" decoding="async" /></div>
+    return (
+      <div className="project-media screenshot">
+        <img src={media.src} alt={media.alt} width={media.width ?? 1360} height={media.height ?? 900} loading="lazy" decoding="async" />
+      </div>
+    )
   }
 
   return (
@@ -134,12 +140,13 @@ function SelectedWork() {
                     <p className="discipline">{project.discipline}</p>
                     <h3>{project.name}</h3>
                     <p className="project-description">{project.description}</p>
+                    {project.outcome && <p className="project-description">{project.outcome}</p>}
                     <ul className="stack" aria-label="Project topics">
                       {project.stack.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                     <div className="project-links">
                       {project.links.map(({ label, url, type }) => {
-                        const Icon = type === 'code' ? Github : ArrowUpRight
+                        const Icon = projectLinkIcons[type]
                         return (
                           <a key={label} href={url} data-type={type} onClick={(event) => tapHaptic(event.nativeEvent)} aria-label={project.name + ' — ' + label}>
                             <Icon size={16} aria-hidden="true" /> {label}

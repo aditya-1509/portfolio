@@ -1,5 +1,6 @@
 import spendiq from './assets/images/spendiq.jpg'
 import mediconnect from './assets/images/mediconnect.jpg'
+import ganpatiDhaba from './assets/images/ganpati-dhaba.jpg'
 
 export const github = 'https://github.com/aditya-1509'
 export const email = 'aditya.srivastava2024@nst.rishihood.edu.in'
@@ -9,17 +10,18 @@ export const linkedin = 'https://www.linkedin.com/in/aditya-srivastava-3bb819323
 interface ProjectLink {
   label: string
   url: string
-  type: 'demo' | 'code'
+  type: 'demo' | 'code' | 'pdf'
 }
 
 interface Project {
   name: string
   discipline: string
   description: string
+  outcome?: string
   stack: string[]
   links: ProjectLink[]
   media:
-    | { type: 'screenshot'; src: string; alt: string }
+    | { type: 'screenshot'; src: string; alt: string; width?: number; height?: number }
     | { type: 'diagram'; theme: 'credit' | 'heart'; steps: [string, string, string] }
 }
 
@@ -65,5 +67,26 @@ export const projects: Project[] = [
       { label: 'Source code', url: github + '/Mediconnect', type: 'code' },
     ],
     media: { type: 'screenshot', src: mediconnect, alt: 'MediConnect homepage with navigation for finding doctors and medicines' },
+  },
+  {
+    name: 'Ganpati Dhaba',
+    discipline: 'Product growth · Team case study',
+    description: 'I used owner interviews and survey responses to investigate why breakfast orders lagged. The menu stayed the same all day, and morning deliveries took longer. Our team tested breakfast combos, a direct-order discount card and better placement on delivery apps.',
+    outcome: 'The case study reports morning revenue of ₹1,67,300 before the changes and ₹2,15,000 afterward, across the two periods it tracked.',
+    stack: ['User research', 'Growth experiments', 'Revenue analysis'],
+    links: [
+      {
+        label: 'Read case study (PDF)',
+        url: 'https://drive.google.com/file/d/1ftl7guAgKvEEf0Sc03OcrW3Sl1Dgkim_/view?usp=sharing',
+        type: 'pdf',
+      },
+    ],
+    media: {
+      type: 'screenshot',
+      src: ganpatiDhaba,
+      alt: 'Ganpati Dhaba’s direct-order discount card alongside its featured listing on a delivery app',
+      width: 1560,
+      height: 1103,
+    },
   },
 ]
