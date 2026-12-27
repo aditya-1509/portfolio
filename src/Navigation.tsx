@@ -5,10 +5,10 @@ import { tapHaptic } from './haptics'
 
 const chapters = [
   { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Work' },
-  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ] as const
 

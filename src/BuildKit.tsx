@@ -41,14 +41,15 @@ export function BuildKitHero() {
     <section id="home" className="hero graph-paper" ref={heroRef} aria-labelledby="hero-title">
       <div className="frame hero-layout">
         <div className="hero-copy">
-          <p className="hero-name">Product Manager Intern at BlinkMoney</p>
-          <h1 id="hero-title">I spot friction.<br /><em>I build the fix<span>.</span></em></h1>
-          <p className="hero-text">I study where users drop off at BlinkMoney. In my projects, I build tools that explain ML predictions and automate tasks like document extraction.</p>
+          <h1 id="hero-title">I’m Aditya Srivastava<span>.</span></h1>
+          <p className="hero-role">Product Manager Intern at BlinkMoney</p>
+          <p className="hero-tagline">I spot friction. <em>I build the fix.</em></p>
+          <p className="hero-text">I make investing decisions clearer at BlinkMoney. I bring the same approach to explainable ML and workflow automation.</p>
         </div>
         <div className="kit-slot"><KitGraphic /></div>
         <div className="hero-links">
           <div className="hero-actions">
-            <a className="action action-yellow" href="#skills" onClick={(event) => tapHaptic(event.nativeEvent, 18)}>Explore skills <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className="action action-yellow" href="#about" onClick={(event) => tapHaptic(event.nativeEvent, 18)}>Read my story <ArrowDown size={17} aria-hidden="true" /></a>
             <a className="action action-paper" href="#projects" onClick={(event) => tapHaptic(event.nativeEvent)}>View selected work <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
           <div className="hero-profiles">

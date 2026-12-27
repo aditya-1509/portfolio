@@ -129,6 +129,7 @@ function SelectedWork() {
       <div className="frame section-spacing" id="projects">
         <div className="section-head">
           <h2 id="projects-title">Selected work<span>.</span></h2>
+          <p>I’ve used the same approach to explain a risk score, make it easier to find care and test ideas for growing a restaurant’s breakfast orders.</p>
         </div>
         <div className="project-reel">
           {projects.map((project) => (
@@ -181,7 +182,7 @@ function Experience() {
             <p className="role-duration"><span aria-hidden="true" /> April 2026–Present</p>
           </div>
           <div className="experience-content">
-            <p className="experience-summary">I lead improvements to the investing flow so users can understand their options and get from choosing a fund to confirming an investment.</p>
+            <p className="experience-summary">Someone choosing a fund needs to know what they’re committing to. I lead improvements to that journey at BlinkMoney, using what I learn from drop-offs to make the steps from fund selection to confirmation clearer.</p>
             <div className="experience-ledger">
               {experienceHighlights.map(({ id, title, summary, description }) => (
                 <Disclosure
@@ -216,9 +217,9 @@ function About() {
       <div className="frame about-layout">
         <div className="about-copy">
           <h2 id="about-title">About me<span>.</span></h2>
-          <p>I like taking a problem from the first user question to something people can try. Working on investing at BlinkMoney has taught me to ask what someone needs to know before making a decision, what the market already offers and what’s worth building for the business.</p>
-          <p>I learn by building. I used machine learning in SpendIQ to make financial risk easier to understand. I prototype agents with LangGraph and LangChain and test where AI can take repetitive work off someone’s plate. When I automate a task like document extraction, I check the outputs before relying on them.</p>
-          <p>I led the AI Club, ran sessions on Python, deep learning and generative AI, and mentored peers. I bring early versions to people who can challenge my assumptions, then use their feedback to decide what to test next.</p>
+          <p>I got used to explaining hard ideas while leading the AI Club. I ran sessions on Python, deep learning and generative AI, and mentored peers. That experience taught me to explain my reasoning and ask for feedback early.</p>
+          <p>I bring that habit to my product work at BlinkMoney. When users stop partway through investing, I ask what they need to see before they commit. I weigh that against what the market already offers and what’s worth building for the business.</p>
+          <p>I like following those questions into code. I built SpendIQ to show why a risk estimate changes when someone adjusts their savings or debt. I also prototype agents with LangGraph and LangChain and check the outputs of the workflows I automate.</p>
         </div>
         <div className="notebook-slot">
           <div className="field-book">
@@ -246,7 +247,7 @@ function Contact() {
         <div className="contact-layout">
           <div className="contact-intro">
             <h2 id="contact-title">Tell me what you’re building<span>.</span></h2>
-            <p>I’m interested in product management and AI or ML engineering roles where I can work close to users.</p>
+            <p>I’m interested in product management and AI or ML engineering roles where I can understand the user problem and help build the answer.</p>
             <a className="action action-yellow" href={'mailto:' + email}><Mail size={17} aria-hidden="true" /> Email me <ArrowRight size={16} aria-hidden="true" /></a>
           </div>
           <nav className="contact-links" aria-label="Aditya’s profiles">
@@ -277,10 +278,10 @@ export default function App() {
           }}
         >
           <BuildKitHero />
+          <About />
           <CapabilityIndex />
           <Experience />
           <SelectedWork />
-          <About />
         </main>
         <Contact />
       </Navigation>

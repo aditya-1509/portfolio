@@ -32,8 +32,8 @@ export function FieldNote() {
       </button>
       <aside className="field-note" id="notebook-field-note" aria-labelledby="field-note-title" inert={!open}>
         <h3 id="field-note-title">Who has to make it work?</h3>
-        <p>On a restaurant project, my team used data to understand what was going wrong and recommend changes the business could act on.</p>
-        <p>Now, before I pitch a change, I ask what someone would have to do differently on a busy day and whether it’s worth their time.</p>
+        <p>At Ganpati Dhaba, our QR flyers didn’t show measurable conversion. It was a reminder to check what people actually do with an idea once it’s out in the world.</p>
+        <p>Now, before I pitch a change, I ask who would have to make it work on a busy day and how we’d know it helped.</p>
       </aside>
     </div>
   )
